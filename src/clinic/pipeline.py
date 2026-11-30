@@ -47,4 +47,4 @@ def parse_lines(
             result.skipped += 1
             continue
 
-        yield policy, prescription
+        yield (policy, prescription)
