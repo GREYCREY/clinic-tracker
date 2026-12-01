@@ -2,6 +2,7 @@ import logging
 from datetime import date
 from pathlib import Path
 
+from clinic.decorators import timed
 from clinic.exceptions import DuplicatePatientError, PatientNotFoundError
 from clinic.models import Patient, Prescription
 from clinic.pipeline import ImportResult, parse_lines, read_lines
@@ -43,6 +44,7 @@ class ClinicService:
         self.storage.save(patients)
         return prescription
 
+    @timed
     def import_prescriptions(self, path: Path) -> ImportResult:
 
         patients = self.storage.load()
